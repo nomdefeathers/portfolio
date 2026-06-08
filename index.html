@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Writing Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+  :root {
+    --navy: #0D1B2A;
+    --navy-mid: #1C2E42;
+    --gold: #C9A84C;
+    --gold-light: #E8D5A3;
+    --cream: #F7F4EE;
+    --gray-mid: #8A8F96;
+    --gray-light: #E8E6E1;
+    --white: #FFFFFF;
+    --text-body: #2C3440;
+    --font-serif: 'Libre Baskerville', Georgia, serif;
+    --font-sans: 'DM Sans', system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--cream);
+    color: var(--text-body);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--navy);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+    height: 64px;
+    border-bottom: 2px solid var(--gold);
+  }
+  .nav-brand {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    color: var(--white);
+    letter-spacing: 0.02em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--gray-light);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--navy);
+    padding: 7rem 5% 6rem;
+    display: flex;
+    align-items: flex-end;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 39px,
+      rgba(201,168,76,0.06) 39px,
+      rgba(201,168,76,0.06) 40px
+    );
+    pointer-events: none;
+  }
+  .hero-text { flex: 1; position: relative; }
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+    font-weight: 400;
+  }
+  .hero h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(2.4rem, 4.5vw, 4rem);
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .hero-sub {
+    font-size: 16px;
+    color: rgba(255,255,255,0.6);
+    max-width: 480px;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+  .hero-cta {
+    display: inline-block;
+    margin-top: 2.5rem;
+    padding: 12px 28px;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .hero-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  .hero-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    position: relative;
+    border-left: 1px solid rgba(201,168,76,0.3);
+    padding-left: 3rem;
+  }
+  .hero-stat-num {
+    font-family: var(--font-serif);
+    font-size: 2.4rem;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-top: 4px;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 5rem 5%; }
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+  }
+  .section-title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+  }
+  .section-rule {
+    width: 40px; height: 2px;
+    background: var(--gold);
+    margin: 1.2rem 0 3rem;
+  }
+
+  /* ── WORK SAMPLES ── */
+  .samples-section { background: var(--white); }
+  .filter-bar {
+    display: flex; gap: 0.5rem; flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+  .filter-btn {
+    padding: 7px 18px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border: 1px solid var(--gray-light);
+    background: transparent;
+    color: var(--gray-mid);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filter-btn:hover { border-color: var(--navy); color: var(--navy); }
+  .filter-btn.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--white);
+  }
+
+  .samples-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .sample-card {
+    background: var(--cream);
+    border: 1px solid var(--gray-light);
+    transition: border-color 0.2s, transform 0.2s;
+    display: flex; flex-direction: column;
+    cursor: default;
+  }
+  .sample-card:hover {
+    border-color: var(--navy);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(13,27,42,0.1);
+  }
+  .sample-thumb {
+    height: 180px;
+    background: var(--navy-mid);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+  .sample-thumb-label {
+    font-family: var(--font-serif);
+    font-size: 13px;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .sample-thumb-icon {
+    font-size: 48px;
+    color: rgba(201,168,76,0.25);
+    position: absolute;
+    right: 16px; bottom: 12px;
+  }
+  .sample-body { padding: 1.25rem; flex: 1; display: flex; flex-direction: column; }
+  .sample-tag {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+  .sample-title {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+    line-height: 1.35;
+  }
+  .sample-desc {
+    font-size: 14px;
+    color: var(--gray-mid);
+    line-height: 1.6;
+    flex: 1;
+  }
+  .sample-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 1rem; padding-top: 0.75rem;
+    border-top: 1px solid var(--gray-light);
+  }
+  .sample-client { font-size: 12px; color: var(--gray-mid); }
+  .sample-link {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--navy);
+    text-decoration: none;
+    font-weight: 500;
+    display: flex; align-items: center; gap: 4px;
+    transition: color 0.2s;
+  }
+  .sample-link:hover { color: var(--gold); }
+  .sample-link::after { content: '↗'; font-size: 11px; }
+
+  /* ── METRICS ── */
+  .metrics-section { background: var(--navy); }
+  .metrics-section .section-title { color: var(--white); }
+  .metrics-section .section-label { color: var(--gold); }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 3rem;
+  }
+  .kpi-card {
+    background: var(--navy-mid);
+    padding: 1.5rem;
+    text-align: center;
+  }
+  .kpi-num {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    color: var(--gold-light);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  .kpi-label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+  }
+  .kpi-delta {
+    font-size: 12px;
+    color: #6ECA9C;
+    margin-top: 4px;
+  }
+
+  .charts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  @media (max-width: 720px) { .charts-grid { grid-template-columns: 1fr; } }
+
+  .chart-card {
+    background: var(--navy-mid);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 1.5rem;
+  }
+  .chart-title {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 1.25rem;
+  }
+
+  /* ── ABOUT ── */
+  .about-section { background: var(--cream); }
+  .about-layout { display: flex; gap: 5rem; align-items: start; }
+  @media (max-width: 720px) { .about-layout { flex-direction: column; gap: 2rem; } }
+
+  .about-left { flex: 2; }
+  .about-right { flex: 1; }
+
+  .about-bio {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: var(--navy);
+    margin-bottom: 1.5rem;
+  }
+  .about-details {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--gray-mid);
+  }
+
+  .skills-list { list-style: none; }
+  .skills-list li {
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--gray-light);
+    color: var(--navy);
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .skills-list li::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+  .skill-group-label {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 1.5rem 0 0.5rem;
+  }
+
+  /* ── CONTACT ── */
+  .contact-section {
+    background: var(--navy);
+    text-align: center;
+    padding: 5rem 5%;
+  }
+  .contact-section .section-title { color: var(--white); }
+  .contact-section .section-label { color: var(--gold); }
+  .contact-section .section-rule { margin: 1.2rem auto 2rem; }
+  .contact-body {
+    font-size: 16px;
+    color: rgba(255,255,255,0.5);
+    max-width: 480px;
+    margin: 0 auto 2.5rem;
+    font-weight: 300;
+  }
+  .contact-email {
+    display: inline-block;
+    padding: 14px 36px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .contact-email:hover {
+    background: var(--gold);
+    color: var(--navy);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 1.5rem 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12px;
+    color: rgba(255,255,255,0.25);
+  }
+
+  /* ── HIDDEN SAMPLES ── */
+  .sample-card[data-cat].hidden { display: none; }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-brand">Jane Doe</span>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#metrics">Metrics</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <p class="hero-eyebrow">Creative &amp; Educational Writing</p>
+    <h1>Words that <em>move</em><br>people to act.</h1>
+    <p class="hero-sub">Copywriter and content strategist specializing in brochures, ad campaigns, and web content that converts readers into customers.</p>
+    <a href="#work" class="hero-cta">View My Work</a>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="hero-stat-num">40+</div>
+      <div class="hero-stat-label">Campaigns delivered</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">3.8×</div>
+      <div class="hero-stat-label">Avg. conversion lift</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">12yr</div>
+      <div class="hero-stat-label">Industry experience</div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK SAMPLES -->
+<section class="samples-section" id="work">
+  <p class="section-label">Portfolio</p>
+  <h2 class="section-title">Selected Work</h2>
+  <div class="section-rule"></div>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterSamples('all')">All</button>
+    <button class="filter-btn" onclick="filterSamples('brochure')">Brochures</button>
+    <button class="filter-btn" onclick="filterSamples('ad')">Ads</button>
+    <button class="filter-btn" onclick="filterSamples('web')">Web Copy</button>
+    <button class="filter-btn" onclick="filterSamples('educational')">Educational</button>
+  </div>
+
+  <div class="samples-grid" id="samplesGrid">
+
+    <div class="sample-card" data-cat="brochure">
+      <div class="sample-thumb">
+        <span class="sample-thumb-label">Brochure</span>
+        <span class="sample-thumb-icon">&#128196;</span>
+      </div>
+      <div class="sample-body">
+        <p class="sample-tag">Brochure</p>
+        <h3 class="sample-title">Annual Benefits Enrollment Guide</h3>
+        <p class="sample-desc">12-page tri-fold brochure distilling complex health plan options into clear, employee-friendly language.</p>
+        <div class="sample-footer">
+          <span class="sample-client">MedFirst Health</span>
+          <a href="#" class="sample-link">View PDF</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="sample-card" data-cat="ad">
+      <div class="sample-thumb">
+        <span class="sample-thumb-label">Ad Campaign</span>
+        <span class="sample-thumb-icon">&#128227;</span>
+      </div>
+      <div class="sample-body">
+        <p class="sample-tag">Ad Campaign</p>
+        <h3 class="sample-title">Summer Product Launch — Digital Series</h3>
+        <p class="sample-desc">6-ad display and social series driving a 4.2% CTR across LinkedIn and Google Display Network.</p>
+        <div class="sample-footer">
+          <span class="sample-client">Northbridge Co.</span>
+          <a href="#" class="sample-link">View PDF</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="sample-card" data-cat="web">
+      <div class="sample-thumb">
+        <span class="sample-thumb-label">Web Copy</span>
+        <span class="sample-thumb-icon">&#128187;</span>
+      </div>
+      <div class="sample-body">
+        <p class="sample-tag">Web Copy</p>
+        <h3 class="sample-title">SaaS Landing Page Redesign</h3>
+        <p class="sample-desc">Full homepage rewrite and information architecture overhaul resulting in a 61% increase in demo requests.</p>
+        <div class="sample-footer">
+          <span class="sample-client">Clearpath Software</span>
+          <a href="#" class="sample-link">View PDF</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="sample-card" data-cat="educational">
+      <div class="sample-thumb">
+        <span class="sample-thumb-label">Educational</span>
+        <span class="sample-thumb-icon">&#128218;</span>
+      </div>
+      <div class="sample-body">
+        <p class="sample-tag">Educational</p>
+        <h3 class="sample-title">Financial Literacy Curriculum — Grades 9–12</h3>
+        <p class="sample-desc">Eight-module course covering budgeting, credit, and investing, adopted by 40+ school districts.</p>
+        <div class="sample-footer">
+          <span class="sample-client">EduForward</span>
+          <a href="#" class="sample-link">View PDF</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="sample-card" data-cat="brochure">
+      <div class="sample-thumb">
+        <span class="sample-thumb-label">Brochure</span>
+        <span class="sample-thumb-icon">&#128196;</span>
+      </div>
+      <div class="sample-body">
+        <p class="sample-tag">Brochure</p>
+        <h3 class="sample-title">Product Line Catalog — Hospitality Series</h3>
+        <p class="sample-desc">32-page product catalog with feature descriptions and technical specs written for procurement managers.</p>
+        <div class="sample-footer">
+          <span class="sample-client">Vestara Furnishings</span>
+          <a href="#" class="sample-link">View PDF</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="sample-card" data-cat="ad">
+      <div class="sample-thumb">
+        <span class="sample-thumb-label">Ad Campaign</span>
+        <span class="sample-thumb-icon">&#128227;</span>
+      </div>
+      <div class="sample-body">
+        <p class="sample-tag">Ad Campaign</p>
+        <h3 class="sample-title">Q4 Email Drip — Re-engagement Sequence</h3>
+        <p class="sample-desc">5-email nurture sequence with 48% open rate and 22% click-through among lapsed subscribers.</p>
+        <div class="sample-footer">
+          <span class="sample-client">Bloom Retail</span>
+          <a href="#" class="sample-link">View PDF</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- METRICS -->
+<section class="metrics-section" id="metrics">
+  <p class="section-label">Performance</p>
+  <h2 class="section-title">Campaign Metrics</h2>
+  <div class="section-rule" style="background: var(--gold);"></div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-num">4.2%</div>
+      <div class="kpi-label">Avg. CTR</div>
+      <div class="kpi-delta">↑ 1.8% vs. baseline</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-num">46%</div>
+      <div class="kpi-label">Avg. Email Open Rate</div>
+      <div class="kpi-delta">↑ 12 pts vs. industry</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-num">3.8×</div>
+      <div class="kpi-label">Avg. Conversion Lift</div>
+      <div class="kpi-delta">↑ across 8 campaigns</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-num">2.4M</div>
+      <div class="kpi-label">Total Impressions</div>
+      <div class="kpi-delta">Last 24 months</div>
+    </div>
+  </div>
+
+  <div class="charts-grid">
+    <div class="chart-card">
+      <p class="chart-title">Website Traffic — Monthly Sessions</p>
+      <div style="position: relative; width: 100%; height: 220px;">
+        <canvas id="trafficChart" role="img" aria-label="Line chart showing monthly website sessions growing from roughly 4,200 in January to 9,800 in December">Monthly sessions: Jan 4200, Feb 4800, Mar 5100, Apr 5600, May 6200, Jun 7100, Jul 6800, Aug 7400, Sep 8100, Oct 8600, Nov 9200, Dec 9800.</canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <p class="chart-title">Ad Campaign CTR by Channel</p>
+      <div style="position: relative; width: 100%; height: 220px;">
+        <canvas id="ctrChart" role="img" aria-label="Bar chart of click-through rates by channel: Email 4.8%, LinkedIn 3.9%, Google Display 2.7%, Facebook 2.1%">CTR: Email 4.8%, LinkedIn 3.9%, Google Display 2.7%, Facebook 2.1%.</canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <p class="chart-title">Email Engagement — Open vs. Click Rate</p>
+      <div style="position: relative; width: 100%; height: 220px;">
+        <canvas id="emailChart" role="img" aria-label="Grouped bar chart comparing open rates and click rates across five email campaigns">Campaign open and click rates shown per campaign.</canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <p class="chart-title">Conversion Rate by Project Type</p>
+      <div style="position: relative; width: 100%; height: 220px;">
+        <canvas id="convChart" role="img" aria-label="Horizontal bar chart of conversion rates by writing type: Web Copy 5.8%, Email 4.4%, Brochure 3.1%, Ad Campaign 2.9%">Conversion rates: Web Copy 5.8%, Email 4.4%, Brochure 3.1%, Ad Campaign 2.9%.</canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <p class="section-label">About</p>
+  <h2 class="section-title">Background &amp; Expertise</h2>
+  <div class="section-rule"></div>
+
+  <div class="about-layout">
+    <div class="about-left">
+      <p class="about-bio">
+        I help brands and institutions communicate with clarity and intention — whether that means persuading a prospect to book a demo, guiding a student through a complex concept, or convincing a reader to take the next step.
+      </p>
+      <p class="about-details">
+        Over 12 years I've developed content for healthcare, fintech, SaaS, education, and retail clients. I bring a strategic lens to every project: understanding the audience, the channel, and the goal before a single word is written.
+      </p>
+    </div>
+    <div class="about-right">
+      <p class="skill-group-label">Writing Disciplines</p>
+      <ul class="skills-list">
+        <li>Brand &amp; product copywriting</li>
+        <li>Educational curriculum writing</li>
+        <li>Email marketing sequences</li>
+        <li>UX &amp; web copy</li>
+        <li>Print collateral &amp; brochures</li>
+      </ul>
+      <p class="skill-group-label">Industries</p>
+      <ul class="skills-list">
+        <li>Healthcare &amp; benefits</li>
+        <li>Financial services</li>
+        <li>SaaS &amp; technology</li>
+        <li>K–12 education</li>
+        <li>Retail &amp; hospitality</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <p class="section-label">Get in Touch</p>
+  <h2 class="section-title">Let's work together.</h2>
+  <div class="section-rule"></div>
+  <p class="contact-body">Available for freelance projects, long-term contracts, and consulting engagements.</p>
+  <a href="mailto:jane@example.com" class="contact-email">jane@example.com</a>
+</section>
+
+<footer>
+  <span>© 2026 Jane Doe</span>
+  <span>Writing Portfolio</span>
+</footer>
+
+<script>
+function filterSamples(cat) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  document.querySelectorAll('.sample-card[data-cat]').forEach(card => {
+    if (cat === 'all' || card.dataset.cat === cat) {
+      card.classList.remove('hidden');
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+}
+
+const chartDefaults = {
+  responsive: true,
+  maintainAspectRatio: false,
+  plugins: { legend: { display: false } }
+};
+
+new Chart(document.getElementById('trafficChart'), {
+  type: 'line',
+  data: {
+    labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+    datasets: [{
+      data: [4200,4800,5100,5600,6200,7100,6800,7400,8100,8600,9200,9800],
+      borderColor: '#C9A84C',
+      backgroundColor: 'rgba(201,168,76,0.08)',
+      borderWidth: 2,
+      pointRadius: 3,
+      pointBackgroundColor: '#C9A84C',
+      fill: true,
+      tension: 0.4
+    }]
+  },
+  options: {
+    ...chartDefaults,
+    scales: {
+      x: { ticks: { color: 'rgba(255,255,255,0.35)', font: { size: 11 } }, grid: { color: 'rgba(255,255,255,0.05)' }, border: { color: 'rgba(255,255,255,0.1)' } },
+      y: { ticks: { color: 'rgba(255,255,255,0.35)', font: { size: 11 }, callback: v => (v/1000).toFixed(1)+'k' }, grid: { color: 'rgba(255,255,255,0.05)' }, border: { color: 'rgba(255,255,255,0.1)' } }
+    }
+  }
+});
+
+new Chart(document.getElementById('ctrChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Email','LinkedIn','Google Display','Facebook'],
+    datasets: [{
+      data: [4.8, 3.9, 2.7, 2.1],
+      backgroundColor: ['#C9A84C','#A08838','#7A6629','#554718'],
+      borderWidth: 0
+    }]
+  },
+  options: {
+    ...chartDefaults,
+    scales: {
+      x: { ticks: { color: 'rgba(255,255,255,0.35)', font: { size: 11 } }, grid: { color: 'rgba(255,255,255,0.05)' }, border: { color: 'rgba(255,255,255,0.1)' } },
+      y: { ticks: { color: 'rgba(255,255,255,0.35)', font: { size: 11 }, callback: v => v+'%' }, grid: { color: 'rgba(255,255,255,0.05)' }, border: { color: 'rgba(255,255,255,0.1)' } }
+    }
+  }
+});
+
+new Chart(document.getElementById('emailChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Campaign 1','Campaign 2','Campaign 3','Campaign 4','Campaign 5'],
+    datasets: [
+      { label: 'Open Rate', data: [48,42,51,46,44], backgroundColor: '#C9A84C', borderWidth: 0 },
+      { label: 'Click Rate', data: [22,18,24,20,21], backgroundColor: '#3A5F80', borderWidth: 0 }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { ticks: { color: 'rgba(255,255,255,0.35)', font: { size: 11 } }, grid: { color: 'rgba(255,255,255,0.05)' }, border: { color: 'rgba(255,255,255,0.1)' } },
+      y: { ticks: { color: 'rgba(255,255,255,0.35)', font: { size: 11 }, callback: v => v+'%' }, grid: { color: 'rgba(255,255,255,0.05)' }, border: { color: 'rgba(255,255,255,0.1)' } }
+    }
+  }
+});
+
+new Chart(document.getElementById('convChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Web Copy','Email','Brochure','Ad Campaign'],
+    datasets: [{
+      data: [5.8,4.4,3.1,2.9],
+      backgroundColor: '#C9A84C',
+      borderWidth: 0
+    }]
+  },
+  options: {
+    ...chartDefaults,
+    indexAxis: 'y',
+    scales: {
+      x: { ticks: { color: 'rgba(255,255,255,0.35)', font: { size: 11 }, callback: v => v+'%' }, grid: { color: 'rgba(255,255,255,0.05)' }, border: { color: 'rgba(255,255,255,0.1)' } },
+      y: { ticks: { color: 'rgba(255,255,255,0.35)', font: { size: 11 } }, grid: { display: false }, border: { color: 'rgba(255,255,255,0.1)' } }
+    }
+  }
+});
+</script>
+</body>
+</html>
